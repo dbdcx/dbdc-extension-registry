@@ -13,8 +13,8 @@ extensions, `extensions/<name>.yaml` their builds. Pull requests add builds, and
 R2, with Parquet files that list them for the [hub](https://github.com/dbdcx/dbdc-extension-hub) and other clients.
 
 ```sh
-./registry.py add dbdcx-tpch release 0.0.2   # a release
-./registry.py add dbdcx-tpch main            # the newest build of main
+./registry.py add tpch release 0.0.3         # a release
+./registry.py add tpch main                  # the newest build of main
 ./registry.py check origin/main              # verifies the new builds, as the check of pull requests
 ```
 

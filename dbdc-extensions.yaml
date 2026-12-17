@@ -9,3 +9,12 @@
 
 - name: "dbdcx-tpch"
   repository: "dbdcx/dbdcx-tpch"
+
+- name: "excel"
+  repository: "dbdcx/dbdcx-excel"
+
+- name: "snowflake"
+  repository: "dbdcx/dbdcx-snowflake"
+
+- name: "tpch"
+  repository: "dbdcx/dbdcx-tpch"

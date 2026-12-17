@@ -21,7 +21,7 @@ A channel has the builds that pull requests add to it, and a host chooses one: r
 repository that builds it.
 
 ```yaml
-- name: "dbdcx-snowflake"
+- name: "snowflake"
   repository: "dbdcx/dbdcx-snowflake"
 ```
 
@@ -35,7 +35,7 @@ commit that built it, and its artifacts: the URL of the file of every target and
   commit: "e4405b0d19266f1ca398172366776b5588e44dd71d9c0fc5dc91152e9dcb09d9"
   artifacts:
     wasm32-wasip1:
-      url: "https://github.com/dbdcx/dbdcx-snowflake/releases/download/v0.0.1/dbdcx-snowflake-wasm32-wasip1.wasm"
+      url: "https://github.com/dbdcx/dbdcx-snowflake/releases/download/v0.0.1/snowflake-wasm32-wasip1.wasm"
       sha256: "a57eee1eb9043d4d348c25e03617d326b7bb709de63be18b2354a2acf9786591"
 ```
 
@@ -60,10 +60,10 @@ but not its files from R2. A maintainer merges them; a new extension is an item 
 `registry.py add` writes the entry of a build, after verifying it:
 
 ```sh
-./registry.py add dbdcx-tpch release 0.0.2              # the files of the release v0.0.2
-./registry.py add dbdcx-tpch main                       # the artifacts of the newest build of main
-./registry.py add dbdcx-tpch main <commit>              # the artifacts of the build of main of a commit
-./registry.py add dbdcx-tpch release 0.0.2 wasm32-wasip1=<url>   # files from elsewhere, by target
+./registry.py add tpch release 0.0.3                    # the files of the release v0.0.3
+./registry.py add tpch main                             # the artifacts of the newest build of main
+./registry.py add tpch main <commit>                    # the artifacts of the build of main of a commit
+./registry.py add tpch release 0.0.3 wasm32-wasip1=<url>   # files from elsewhere, by target
 ```
 
 ## Publishing
