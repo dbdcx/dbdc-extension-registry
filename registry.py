@@ -21,8 +21,8 @@ as its digest pins it. GitHub signed it: its attestation, which gh finds by the 
 as the signer, and the ref of the channel and the commit as the source.
 
 Publishing verifies the files of every build that the Parquet file of its extension does not have, uploads them and
-the images of the logo of their manifest, and then writes dashql-extension-versions.parquet of every extension, with
-the manifests of the files, and dashql-extensions.parquet. It needs:
+the images of the logo of their manifest, and then writes dbdcx-extension-versions.parquet of every extension, with
+the manifests of the files, and dbdcx-extensions.parquet. It needs:
 
 - gh with GH_TOKEN, which verifies the attestations and downloads artifacts,
 - the manifest tool of the SDK in DBDCX_MANIFEST (bazel build //packages/dbdcx-manifest:manifest), which reads the
@@ -462,7 +462,7 @@ def parquet(schema, rows: list[dict]) -> bytes:
 
 
 def versions_key(name: str) -> str:
-    return f"extensions/{name}/dashql-extension-versions.parquet"
+    return f"extensions/{name}/dbdcx-extension-versions.parquet"
 
 
 def versions_schema():
@@ -582,7 +582,7 @@ def publish(storage) -> list[str]:
     for name in extensions:
         if rows[name] or published[name]:
             storage.put(versions_key(name), versions_parquet(rows[name]), PARQUET, INDEX)
-    storage.put("dashql-extensions.parquet", extensions_parquet(extensions, rows), PARQUET, INDEX)
+    storage.put("dbdcx-extensions.parquet", extensions_parquet(extensions, rows), PARQUET, INDEX)
     print(f"{sum(map(len, rows.values()))} builds of {sum(1 for name in rows if rows[name])} extensions")
     return problems
 
