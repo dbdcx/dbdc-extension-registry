@@ -1,0 +1,34 @@
+name: 'Manifest tool'
+description: 'Builds the manifest tool of the SDK, which reads the manifests of the files, and sets DBDCX_MANIFEST'
+
+inputs:
+  sdk:
+    description: 'The commit of the SDK'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: dbdcx/dbdc-extension-sdk
+        ref: ${{ inputs.sdk }}
+        path: sdk
+
+    # Host C/C++ (flatc of the SDK) builds with clang
+    - name: Install clang
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y clang
+
+    - uses: bazel-contrib/setup-bazel@0.15.0
+      with:
+        bazelisk-cache: true
+        disk-cache: manifest-tool
+        repository-cache: true
+
+    - name: Build the manifest tool
+      shell: bash
+      working-directory: sdk
+      run: |
+        bazel build -c opt //packages/dbdcx-manifest:manifest
+        echo "DBDCX_MANIFEST=$PWD/bazel-bin/packages/dbdcx-manifest/manifest" >> "$GITHUB_ENV"

@@ -1,0 +1,7 @@
+- channel: "release"
+  version: "0.0.1"
+  commit: "e4405b0d19266f1ca398172366776b5588e44dd71d9c0fc5dc91152e9dcb09d9"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-snowflake/releases/download/v0.0.1/dbdcx-snowflake-wasm32-wasip1.wasm"
+      sha256: "a57eee1eb9043d4d348c25e03617d326b7bb709de63be18b2354a2acf9786591"

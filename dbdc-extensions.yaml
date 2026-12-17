@@ -1,0 +1,11 @@
+# The extensions of the registry: the name, which is that of the manifest of the extension, and the repository that
+# builds it. extensions/<name>.yaml lists its builds; `registry.py add` adds one.
+
+- name: "dbdcx-excel"
+  repository: "dbdcx/dbdcx-excel"
+
+- name: "dbdcx-snowflake"
+  repository: "dbdcx/dbdcx-snowflake"
+
+- name: "dbdcx-tpch"
+  repository: "dbdcx/dbdcx-tpch"

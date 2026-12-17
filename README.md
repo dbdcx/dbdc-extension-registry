@@ -1,0 +1,146 @@
+# dbdcx Extension Registry
+
+The registry of [dbdcx](https://github.com/dbdcx/dbdc-extension-sdk) extensions. This repository lists the extensions
+and their builds, and its workflow publishes them to R2: the files of every build, and Parquet files that list them,
+which clients read over HTTP.
+
+## Channels
+
+Every build is of a channel, which says what built it:
+
+| Channel | A build of | Its attestation names |
+| --- | --- | --- |
+| `release` | a tag `v<version>`, the version of its manifest | `refs/tags/v<version>` |
+| `main` | a commit of the branch `main` | `refs/heads/main` |
+
+A channel has the builds that pull requests add to it, and a host chooses one: releases, or the newest of main.
+
+## The Lists
+
+`dbdc-extensions.yaml` lists the extensions: the name of each, which is the name in the manifest of its files, and the
+repository that builds it.
+
+```yaml
+- name: "dbdcx-snowflake"
+  repository: "dbdcx/dbdcx-snowflake"
+```
+
+`extensions/<name>.yaml` lists the builds of an extension, each with its channel, the version of its manifest, the
+commit that built it, and its artifacts: the URL of the file of every target and its SHA-256. The targets are
+`wasm32-wasip1` and `wasm64-wasip1`.
+
+```yaml
+- channel: "release"
+  version: "0.0.1"
+  commit: "e4405b0d19266f1ca398172366776b5588e44dd71d9c0fc5dc91152e9dcb09d9"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-snowflake/releases/download/v0.0.1/dbdcx-snowflake-wasm32-wasip1.wasm"
+      sha256: "a57eee1eb9043d4d348c25e03617d326b7bb709de63be18b2354a2acf9786591"
+```
+
+Every value is a string. YAML reads some unquoted values as numbers, e.g. `1.10` as 1.1, which the check refuses, so
+`registry.py add` quotes them all. A key twice in a mapping is refused too.
+
+A channel has a commit once, and `release` a version once. Builds of `main` keep the version of the manifest, e.g.
+`0.0.1` until the next release raises it, and differ by their commits.
+
+The workflow of the SDK builds and signs the files
+([publishing](https://github.com/dbdcx/dbdc-extension-sdk/blob/main/docs/design/publishing.md)): those of a tag are
+assets `<name>-<target>.wasm` of its release, those of `main` artifacts of the run of the commit, which expire after
+90 days and which only a token downloads. But a file can be anywhere: the digest pins it, and `gh` finds its attestation
+by the digest. The URL is only where the check and publishing download it from; hosts download from R2.
+
+## Adding Builds
+
+Builds come in pull requests, whose check (`registry.py check <base>`) verifies every build that they add, as
+publishing does, and refuses changes to the builds that are there. Removing a build removes it from the Parquet files,
+but not its files from R2. A maintainer merges them; a new extension is an item of `dbdc-extensions.yaml` first.
+
+`registry.py add` writes the entry of a build, after verifying it:
+
+```sh
+./registry.py add dbdcx-tpch release 0.0.2              # the files of the release v0.0.2
+./registry.py add dbdcx-tpch main                       # the artifacts of the newest build of main
+./registry.py add dbdcx-tpch main <commit>              # the artifacts of the build of main of a commit
+./registry.py add dbdcx-tpch release 0.0.2 wasm32-wasip1=<url>   # files from elsewhere, by target
+```
+
+## Publishing
+
+On every push to `main`, the workflow `Publish` runs `registry.py publish`:
+
+1. It reads the Parquet file of the builds of every extension from R2. A build is published if it has a row there.
+2. For every build that is not, it downloads the files from their URLs and checks their digests, their attestations
+   (`gh attestation verify`, with the workflow of the SDK as the signer, the ref of the channel and the commit as the
+   source and a runner of GitHub) and their manifests, which the manifest tool of the SDK reads: one manifest for all
+   targets, with the name and the version of the entry, of a released contract.
+3. It uploads the files.
+4. It writes the Parquet files: those of the extensions, with the rows that they had and those of the new builds, with
+   their manifests, and then `dashql-extensions.parquet`.
+
+The Parquet file of an extension is the record of its builds: R2 has nothing else about them. A build that does not
+verify is left out of it and fails the run, which publishes the others. A Parquet file is written after the files of
+its builds, so the next run uploads the files of a failed run again, which are the same. A build that leaves the lists
+leaves the Parquet files, but its files stay in R2. If the Parquet file of an extension cannot be read, or has another
+schema, the run fails and writes nothing. Every file has its manifest, and its path the channel and the commit, so
+the Parquet files can be made again from the files in R2.
+
+```
+dashql-extensions.parquet                                     the extensions, cached for a minute
+extensions/<name>/dashql-extension-versions.parquet           the builds of an extension, cached for a minute
+extensions/<name>/<channel>/<commit>/<name>-<target>.wasm     the files, which never change
+```
+
+`dashql-extensions.parquet` has a row of every channel of an extension that has builds in it, with its latest build:
+of `release` the newest version that is no pre-release, if there is one, of `main` the build published last.
+
+| Column | Type | |
+| --- | --- | --- |
+| `name`, `channel`, `repository` | string | |
+| `version`, `commit`, `title`, `description` | string | of the latest build |
+| `versions_file` | string | the `dashql-extension-versions.parquet` of the extension |
+| `versions` | int32 | the number of builds in the channel |
+| `published` | timestamp (ms, UTC) | when the latest build was published |
+
+`dashql-extension-versions.parquet` has a row of every build of an extension, by channel, the newest first: releases
+by version, builds of `main` by when they were published.
+
+| Column | Type | |
+| --- | --- | --- |
+| `name`, `channel`, `version`, `repository` | string | |
+| `commit` | string | that built the files |
+| `contract` | string | the version of the contract of the files |
+| `title`, `description` | string | |
+| `published` | timestamp (ms, UTC) | |
+| `settings`, `functions`, `examples` | string | JSON, as in the manifest |
+| `<target>_file` | string | the file in R2, e.g. `wasm32_wasip1_file`; null without a file of the target |
+| `<target>_sha256` | string | its digest |
+| `<target>_size` | int64 | its size |
+| `<target>_source` | string | the URL that it was downloaded from |
+
+Paths are relative to the root of the bucket. A host takes the file of its target and checks its digest.
+
+## Running It
+
+`registry.py` runs with [uv](https://docs.astral.sh/uv/), which installs the packages of `registry.py.lock`. Adding,
+checking against a base and publishing need `gh`, logged in, and the manifest tool of the SDK:
+
+```sh
+(cd ../dbdc-extension-sdk && bazel build -c opt //packages/dbdcx-manifest:manifest)
+export DBDCX_MANIFEST=$(realpath ../dbdc-extension-sdk/bazel-bin/packages/dbdcx-manifest/manifest)
+
+./registry.py check                # the YAML files
+./registry.py check origin/main    # and verifies the builds that are not in origin/main, as the check of pull requests
+./registry.py publish --local r2   # publishes into the directory r2 instead of R2
+```
+
+## Setup
+
+- **R2.** A bucket with a public domain, and an API token that may write objects to it. The environment `r2` of this
+  repository has the token in the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, and the variables
+  `R2_ACCOUNT_ID` and `R2_BUCKET`. Only `main` may deploy to it.
+- **Branch protection of `main`.** Pull requests with a review and the check `Check`, so that a maintainer merges
+  every build.
+- **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` from any origin, with the header `Range`.
+- **The SDK** of the manifest tool is a commit in `publish.yml` and `check.yml`, which are updated together.

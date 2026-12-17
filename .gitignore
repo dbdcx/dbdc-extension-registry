@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+.venv/
+.ruff_cache/
+
+# What registry.py publish --local r2 writes in place of R2
+/r2/

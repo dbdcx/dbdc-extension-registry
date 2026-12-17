@@ -1,0 +1,32 @@
+name: Check
+
+# Checks the lists of a pull request and verifies the builds that it adds, as publishing does: the digests, the
+# attestations and the manifests of their files. A maintainer merges it only when this passes.
+on:
+    pull_request:
+        branches:
+            - 'main'
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        name: Check
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            # The SDK whose manifest tool reads the manifests of the files, the same as that of publish.yml
+            - uses: ./.github/actions/manifest-tool
+              with:
+                  sdk: 04457b81b0ad8496d11f2cdda9d9d4f95634c298
+
+            - uses: astral-sh/setup-uv@v10.4.2
+
+            - name: Check
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: uv run registry.py check "${{ github.event.pull_request.base.sha }}"
