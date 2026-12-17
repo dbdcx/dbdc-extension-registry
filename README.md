@@ -75,7 +75,7 @@ On every push to `main`, the workflow `Publish` runs `registry.py publish`:
    (`gh attestation verify`, with the workflow of the SDK as the signer, the ref of the channel and the commit as the
    source and a runner of GitHub) and their manifests, which the manifest tool of the SDK reads: one manifest for all
    targets, with the name and the version of the entry, of a released contract.
-3. It uploads the files.
+3. It uploads the files, and the images of the logo of the manifest, if it has one.
 4. It writes the Parquet files: those of the extensions, with the rows that they had and those of the new builds, with
    their manifests, and then `dashql-extensions.parquet`.
 
@@ -83,14 +83,21 @@ The Parquet file of an extension is the record of its builds: R2 has nothing els
 verify is left out of it and fails the run, which publishes the others. A Parquet file is written after the files of
 its builds, so the next run uploads the files of a failed run again, which are the same. A build that leaves the lists
 leaves the Parquet files, but its files stay in R2. If the Parquet file of an extension cannot be read, or has another
-schema, the run fails and writes nothing. Every file has its manifest, and its path the channel and the commit, so
-the Parquet files can be made again from the files in R2.
+schema, the run fails and writes nothing; a file from before the logo, without its columns, is read with no logos.
+Every file has its manifest, and its path the channel and the commit, so the Parquet files can be made again from the
+files in R2.
 
 ```
 dashql-extensions.parquet                                     the extensions, cached for a minute
 extensions/<name>/dashql-extension-versions.parquet           the builds of an extension, cached for a minute
 extensions/<name>/<channel>/<commit>/<name>-<target>.wasm     the files, which never change
+extensions/<name>/<channel>/<commit>/logo-<theme>.<svg|png>   the images of the logo, which never change
 ```
+
+The logo of a manifest has an image for a light theme, `logo-light-theme.svg` or `.png`, and maybe one for a dark
+theme, `logo-dark-theme.svg` or `.png`, for which hosts otherwise take the one for a light theme. The manifest tool
+checks them: small, square, and SVGs without scripts. They have the content type of their format, so a page shows
+them with `<img src>`.
 
 `dashql-extensions.parquet` has a row of every channel of an extension that has builds in it, with its latest build:
 of `release` the newest version that is no pre-release, if there is one, of `main` the build published last.
@@ -100,6 +107,7 @@ of `release` the newest version that is no pre-release, if there is one, of `mai
 | `name`, `channel`, `repository` | string | |
 | `version`, `commit`, `title`, `description` | string | of the latest build |
 | `versions_file` | string | the `dashql-extension-versions.parquet` of the extension |
+| `logo_light_theme`, `logo_dark_theme` | string | the images of the logo of the latest build in R2; null without one |
 | `versions` | int32 | the number of builds in the channel |
 | `published` | timestamp (ms, UTC) | when the latest build was published |
 
@@ -114,6 +122,7 @@ by version, builds of `main` by when they were published.
 | `title`, `description` | string | |
 | `published` | timestamp (ms, UTC) | |
 | `settings`, `functions`, `examples` | string | JSON, as in the manifest |
+| `logo_light_theme`, `logo_dark_theme` | string | the images of the logo in R2; null without one |
 | `<target>_file` | string | the file in R2, e.g. `wasm32_wasip1_file`; null without a file of the target |
 | `<target>_sha256` | string | its digest |
 | `<target>_size` | int64 | its size |

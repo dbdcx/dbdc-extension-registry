@@ -20,9 +20,9 @@ its version, its commit and its artifacts: the URL of the file of every target a
 as its digest pins it. GitHub signed it: its attestation, which gh finds by the digest, names the workflow of the SDK
 as the signer, and the ref of the channel and the commit as the source.
 
-Publishing verifies the files of every build that the Parquet file of its extension does not have, uploads them, and
-then writes dashql-extension-versions.parquet of every extension, with the manifests of the files, and
-dashql-extensions.parquet. It needs:
+Publishing verifies the files of every build that the Parquet file of its extension does not have, uploads them and
+the images of the logo of their manifest, and then writes dashql-extension-versions.parquet of every extension, with
+the manifests of the files, and dashql-extensions.parquet. It needs:
 
 - gh with GH_TOKEN, which verifies the attestations and downloads artifacts,
 - the manifest tool of the SDK in DBDCX_MANIFEST (bazel build //packages/dbdcx-manifest:manifest), which reads the
@@ -31,6 +31,7 @@ dashql-extensions.parquet. It needs:
   AWS_SECRET_ACCESS_KEY.
 """
 
+import base64
 import datetime
 import hashlib
 import json
@@ -57,6 +58,10 @@ MAX_SIZE = 64 * 1024 * 1024  # of a file of an extension, runtime contract, Arti
 IMMUTABLE = "public, max-age=31536000, immutable"  # the files of a build never change
 INDEX = "public, max-age=60"  # the Parquet files change with every build
 PARQUET = "application/vnd.apache.parquet"
+# The files of a build by their extension: those of the targets, and the images of the logo of the manifest
+CONTENT_TYPES = {".wasm": "application/wasm", ".svg": "image/svg+xml", ".png": "image/png"}
+THEMES = ("light_theme", "dark_theme")  # of the logo, which has an image for a light theme and maybe a dark one
+DATA_URL = re.compile(r"data:(image/svg\+xml|image/png);base64,([A-Za-z0-9+/]*={0,2})")
 
 # As the manifest of the SDK has them: a name starts with a letter and does not end with a hyphen
 NAME = re.compile(r"[a-z](?:[a-z0-9_-]{0,61}[a-z0-9_])?")
@@ -261,6 +266,11 @@ def release(extension: Extension, build: Build, directory: Path) -> tuple[dict, 
     if any(manifest != manifests[0] for manifest in manifests):
         raise Invalid(f"{extension.name} {build.channel} {build.version}: the files have different manifests")
     manifest = manifests[0]
+    logo = logos(f"{extension.name} {build.channel} {build.version}", manifest.get("logo", {}))
+    for name, data in logo.values():
+        file = directory / f"{extension.name}-{name}"
+        file.write_bytes(data)
+        files[f"{build.prefix(extension.name)}/{name}"] = file
     row = {
         "name": extension.name,
         "channel": build.channel,
@@ -274,6 +284,8 @@ def release(extension: Extension, build: Build, directory: Path) -> tuple[dict, 
     }
     row |= {field: json.dumps(manifest.get(field, []), ensure_ascii=False)
             for field in ("settings", "functions", "examples")}
+    row |= {f"logo_{theme}": f"{build.prefix(extension.name)}/{logo[theme][0]}" if theme in logo else None
+            for theme in THEMES}
     for target in TARGETS:
         prefix, artifact = target.replace("-", "_"), build.artifacts.get(target, {})
         file = f"{build.prefix(extension.name)}/{extension.name}-{target}.wasm" if artifact else None
@@ -281,6 +293,19 @@ def release(extension: Extension, build: Build, directory: Path) -> tuple[dict, 
                 f"{prefix}_sha256": artifact.get("sha256"), f"{prefix}_size": sizes.get(target),
                 f"{prefix}_source": artifact.get("url")}
     return row, files
+
+
+def logos(where: str, logo: dict) -> dict[str, tuple[str, bytes]]:
+    """The images of the logo of a manifest, which prints them as data URLs, by theme: the name of the file in R2,
+    e.g. logo-light-theme.svg, and its bytes. The manifest tool checked them."""
+    images = {}
+    for theme, url in logo.items():
+        match = DATA_URL.fullmatch(url) if theme in THEMES and isinstance(url, str) else None
+        if not match:
+            raise Invalid(f"{where}: the logo has {theme} {str(url)[:40]!r}, no SVG or PNG for {' or '.join(THEMES)}")
+        suffix = {"image/svg+xml": "svg", "image/png": "png"}[match[1]]
+        images[theme] = (f"logo-{theme.replace('_', '-')}.{suffix}", base64.b64decode(match[2]))
+    return images
 
 
 def workflow_artifacts(extension: Extension, branch: str, commit: str | None) -> tuple[str, dict[str, str]]:
@@ -441,14 +466,15 @@ def versions_key(name: str) -> str:
 
 
 def versions_schema():
-    """Of the Parquet file of the builds of an extension. Settings, functions and examples are JSON, the files are
-    columns of every target, null if the build has no file of the target: e.g. wasm32_wasip1_file in R2, its sha256
-    and size, and the URL that it was downloaded from, its source."""
+    """Of the Parquet file of the builds of an extension. Settings, functions and examples are JSON, the images of the
+    logo are files in R2, null without one. The files are columns of every target, null if the build has no file of the
+    target: e.g. wasm32_wasip1_file in R2, its sha256 and size, and the URL that it was downloaded from, its source."""
     import pyarrow as pa
     fields = [pa.field(column, pa.string(), False) for column in ("name", "channel", "version", "repository",
                                                                    "commit", "contract", "title", "description")]
     fields.append(pa.field("published", pa.timestamp("ms", tz="UTC"), False))
     fields += [pa.field(column, pa.string(), False) for column in ("settings", "functions", "examples")]
+    fields += [pa.field(f"logo_{theme}", pa.string()) for theme in THEMES]
     for target in TARGETS:
         prefix = target.replace("-", "_")
         fields += [pa.field(f"{prefix}_file", pa.string()), pa.field(f"{prefix}_sha256", pa.string()),
@@ -464,9 +490,12 @@ def read_versions(key: str, data: bytes) -> list[dict]:
         table = pq.read_table(pa.BufferReader(data))
     except pa.ArrowException as error:
         raise Invalid(f"{key}: cannot be read, so nothing is published: {error}") from None
-    if not table.schema.equals(versions_schema()):
+    schema = versions_schema()
+    # Files written before the logo have no columns of it, and their builds no logo
+    without_logo = pa.schema([field for field in schema if not field.name.startswith("logo_")])
+    if not table.schema.equals(schema) and not table.schema.equals(without_logo):
         raise Invalid(f"{key}: has another schema, so nothing is published:\n{table.schema}")
-    return table.to_pylist()
+    return [{f"logo_{theme}": None for theme in THEMES} | row for row in table.to_pylist()]
 
 
 def by_channel(rows: list[dict]) -> dict[str, list[dict]]:
@@ -484,12 +513,13 @@ def versions_parquet(rows: list[dict]) -> bytes:
 
 
 def extensions_parquet(extensions: dict[str, Extension], rows: dict[str, list[dict]]) -> bytes:
-    """One row of every channel of an extension with a build: the title, description, version and commit of its
+    """One row of every channel of an extension with a build: the title, description, logo, version and commit of its
     latest build, and where the Parquet file of all builds is. The latest release is the newest that is no
     pre-release, if the extension has one; the latest build of another channel is the one published last."""
     import pyarrow as pa
     fields = [pa.field(column, pa.string(), False) for column in ("name", "channel", "repository", "version", "commit",
                                                                    "title", "description", "versions_file")]
+    fields += [pa.field(f"logo_{theme}", pa.string()) for theme in THEMES]
     fields += [pa.field("versions", pa.int32(), False), pa.field("published", pa.timestamp("ms", tz="UTC"), False)]
     extension_rows = []
     for name, extension in sorted(extensions.items()):
@@ -507,6 +537,7 @@ def extensions_parquet(extensions: dict[str, Extension], rows: dict[str, list[di
                 "title": latest["title"],
                 "description": latest["description"],
                 "versions_file": versions_key(name),
+                **{f"logo_{theme}": latest[f"logo_{theme}"] for theme in THEMES},
                 "versions": len(builds),
                 "published": latest["published"],
             })
@@ -541,7 +572,7 @@ def publish(storage) -> list[str]:
                     else:
                         row, files = release(extension, build, Path(directory))
                         for key, file in files.items():
-                            storage.put(key, file.read_bytes(), "application/wasm", IMMUTABLE)
+                            storage.put(key, file.read_bytes(), CONTENT_TYPES[file.suffix], IMMUTABLE)
                         print(f"{where} of {build.commit}: published")
                         rows[extension.name].append(row)
                 except Invalid as error:
