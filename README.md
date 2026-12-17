@@ -151,5 +151,8 @@ export DBDCX_MANIFEST=$(realpath ../dbdc-extension-sdk/bazel-bin/packages/dbdcx-
   `R2_BUCKET`. Only `main` may deploy to it.
 - **Branch protection of `main`.** Pull requests with a review and the check `Check`, so that a maintainer merges
   every build.
-- **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` from any origin, with the header `Range`.
+- **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` with the header `Range`, exposing
+  `Content-Range`, `Content-Length`, `Accept-Ranges` and `ETag`, from the origins of the clients, which the bucket
+  lists: the hub (`https://hub.dbdcx.dev`, `https://dbdc-extension-hub.pages.dev`), DashQL and DBDC Studio, and their
+  dev servers. A new client adds its origin, e.g. with `wrangler r2 bucket cors set`, which replaces the whole list.
 - **The SDK** of the manifest tool is a commit in `publish.yml` and `check.yml`, which are updated together.
