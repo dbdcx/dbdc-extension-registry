@@ -54,8 +54,10 @@ by the digest. The URL is only where the check and publishing download it from; 
 ## Adding Builds
 
 Builds come in pull requests, whose check (`registry.py check <base>`) verifies every build that they add, as
-publishing does, and refuses changes to the builds that are there. Removing a build removes it from the Parquet files,
-but not its files from R2. A maintainer merges them; a new extension is an item of `dbdc-extensions.yaml` first.
+publishing does, and refuses changes to the builds that are there. Removing a build, or an extension with its
+`extensions/<name>.yaml`, removes it from the Parquet files and its files from R2. A maintainer merges them; a new
+extension is an item of `dbdc-extensions.yaml` first. An extension is not renamed: the files of its builds have the name
+in their manifests, so a new name is a new extension, with new builds.
 
 `registry.py add` writes the entry of a build, after verifying it:
 
@@ -78,12 +80,15 @@ On every push to `main`, the workflow `Publish` runs `registry.py publish`:
 3. It uploads the files, and the images of the logo of the manifest, if it has one.
 4. It writes the Parquet files: those of the extensions, with the rows that they had and those of the new builds, with
    their manifests, and then `dbdcx-extensions.parquet`.
+5. It deletes the files under `extensions/` that the Parquet files no longer name: those of the builds and extensions
+   that left the lists.
 
 The Parquet file of an extension is the record of its builds: R2 has nothing else about them. A build that does not
 verify is left out of it and fails the run, which publishes the others. A Parquet file is written after the files of
 its builds, so the next run uploads the files of a failed run again, which are the same. A build that leaves the lists
-leaves the Parquet files, but its files stay in R2. If the Parquet file of an extension cannot be read, or has another
-schema, the run fails and writes nothing; a file from before the logo, without its columns, is read with no logos.
+leaves the Parquet files, and then its files leave R2; the files of a build that does not verify are deleted too, the
+next run uploads them again. If the Parquet file of an extension cannot be read, or has another schema, the run fails
+and writes nothing; a file from before the logo, without its columns, is read with no logos.
 Every file has its manifest, and its path the channel and the commit, so the Parquet files can be made again from the
 files in R2.
 
@@ -146,9 +151,9 @@ export DBDCX_MANIFEST=$(realpath ../dbdc-extension-sdk/bazel-bin/packages/dbdcx-
 
 ## Setup
 
-- **R2.** A bucket with a public domain, and an API token that may write objects to it. The environment `r2` of this
-  repository has the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` of the token, `R2_ACCOUNT_ID` and
-  `R2_BUCKET`. Only `main` may deploy to it.
+- **R2.** A bucket with a public domain, and an API token that may write and delete objects in it. The environment
+  `r2` of this repository has the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` of the token, `R2_ACCOUNT_ID`
+  and `R2_BUCKET`. Only `main` may deploy to it.
 - **Branch protection of `main`.** Pull requests with a review and the check `Check`, so that a maintainer merges
   every build.
 - **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` with the header `Range`, exposing

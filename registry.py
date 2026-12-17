@@ -435,6 +435,9 @@ class R2:
         self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=content_type,
                                CacheControl=cache_control)
 
+    def delete(self, key: str) -> None:
+        self.client.delete_object(Bucket=self.bucket, Key=key)
+
 
 class Local:
     """A directory in place of R2, to try publishing."""
@@ -451,6 +454,9 @@ class Local:
     def put(self, key: str, data: bytes, content_type: str, cache_control: str) -> None:
         (self.root / key).parent.mkdir(parents=True, exist_ok=True)
         (self.root / key).write_bytes(data)
+
+    def delete(self, key: str) -> None:
+        (self.root / key).unlink()
 
 
 def parquet(schema, rows: list[dict]) -> bytes:
@@ -547,8 +553,8 @@ def extensions_parquet(extensions: dict[str, Extension], rows: dict[str, list[di
 def publish(storage) -> list[str]:
     """Uploads the files of the builds that the Parquet files of their extensions do not have, then the Parquet files
     with the rows of all builds of the lists. A Parquet file is written after the files of its builds, so a build whose
-    upload failed is uploaded again by the next run. A build that does not verify is left out, and is a problem. A
-    build that is no longer in the lists leaves the Parquet files, but its files stay."""
+    upload failed is uploaded again by the next run. A build that does not verify is left out, and is a problem. The
+    files of a build or an extension that is no longer in the lists are deleted, after the Parquet files."""
     extensions = load()
     uploaded = storage.keys()
     published = {name: read_versions(versions_key(name), storage.get(versions_key(name)))
@@ -584,6 +590,14 @@ def publish(storage) -> list[str]:
             storage.put(versions_key(name), versions_parquet(rows[name]), PARQUET, INDEX)
     storage.put("dbdcx-extensions.parquet", extensions_parquet(extensions, rows), PARQUET, INDEX)
     print(f"{sum(map(len, rows.values()))} builds of {sum(1 for name in rows if rows[name])} extensions")
+    # The files of the builds and extensions that left the lists, after the Parquet files no longer name them
+    listed = {versions_key(name) for name in extensions}
+    listed |= {row[column] for name in extensions for row in rows[name] for column in
+               [f"{target.replace('-', '_')}_file" for target in TARGETS] + [f"logo_{theme}" for theme in THEMES]
+               if row[column]}
+    for key in sorted(key for key in uploaded if key.startswith("extensions/") and key not in listed):
+        storage.delete(key)
+        print(f"{key}: deleted")
     return problems
 
 
