@@ -5,3 +5,11 @@
     wasm32-wasip1:
       url: "https://github.com/dbdcx/dbdcx-snowflake/releases/download/v0.0.1/dbdcx-snowflake-wasm32-wasip1.wasm"
       sha256: "a57eee1eb9043d4d348c25e03617d326b7bb709de63be18b2354a2acf9786591"
+
+- channel: "main"
+  version: "0.0.1"
+  commit: "fe1a66d81d6581b3dbb0a0903062a422e559be4a32a6183c16ff312c38b279ad"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-snowflake/actions/artifacts/17142163677/zip"
+      sha256: "5ab1cd606f63e6781f7c0d7ca70fea7f25087590ceac58e31bb769f3dfc121d7"
