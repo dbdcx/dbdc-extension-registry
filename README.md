@@ -138,8 +138,8 @@ export DBDCX_MANIFEST=$(realpath ../dbdc-extension-sdk/bazel-bin/packages/dbdcx-
 ## Setup
 
 - **R2.** A bucket with a public domain, and an API token that may write objects to it. The environment `r2` of this
-  repository has the token in the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, and the variables
-  `R2_ACCOUNT_ID` and `R2_BUCKET`. Only `main` may deploy to it.
+  repository has the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` of the token, `R2_ACCOUNT_ID` and
+  `R2_BUCKET`. Only `main` may deploy to it.
 - **Branch protection of `main`.** Pull requests with a review and the check `Check`, so that a maintainer merges
   every build.
 - **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` from any origin, with the header `Range`.
