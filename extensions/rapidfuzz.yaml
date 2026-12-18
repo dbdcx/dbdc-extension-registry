@@ -1,0 +1,7 @@
+- channel: "main"
+  version: "0.0.1"
+  commit: "ecee32a877296100ddf4e807f57956e1723513c6"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-rapidfuzz/actions/artifacts/17204641592/zip"
+      sha256: "09c9f87b9a029c622e44ee5cbd645c88ccaf423de57530aaa08f85a1164c9d7e"

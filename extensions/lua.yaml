@@ -1,0 +1,7 @@
+- channel: "main"
+  version: "0.0.1"
+  commit: "57ee9183fc16de11908a97de1273239f5c6db3f6"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-lua/actions/artifacts/17204101357/zip"
+      sha256: "bb3bda077487d3a8d7f97829cc32cd0a9db7a7885e4d97d6eba7ddf3ae86a3de"

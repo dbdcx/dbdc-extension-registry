@@ -4,8 +4,29 @@
 - name: "excel"
   repository: "dbdcx/dbdcx-excel"
 
+- name: "fakeit"
+  repository: "dbdcx/dbdcx-fakeit"
+
+- name: "gsheets"
+  repository: "dbdcx/dbdcx-gsheets"
+
+- name: "lua"
+  repository: "dbdcx/dbdcx-lua"
+
+- name: "rapidfuzz"
+  repository: "dbdcx/dbdcx-rapidfuzz"
+
 - name: "snowflake"
   repository: "dbdcx/dbdcx-snowflake"
 
+- name: "stochastic"
+  repository: "dbdcx/dbdcx-stochastic"
+
 - name: "tpch"
   repository: "dbdcx/dbdcx-tpch"
+
+- name: "webbed"
+  repository: "dbdcx/dbdcx-webbed"
+
+- name: "yaml"
+  repository: "dbdcx/dbdcx-yaml"

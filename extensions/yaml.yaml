@@ -1,0 +1,7 @@
+- channel: "main"
+  version: "0.0.1"
+  commit: "6b439e2b37960d2a76baae68e89e82031f828daf"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-yaml/actions/artifacts/17203961816/zip"
+      sha256: "9ed85cef4f37be503516af5c440664cfaf31552e5c62289bdadf948ff86d735e"
