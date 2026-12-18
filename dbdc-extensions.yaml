@@ -13,6 +13,9 @@
 - name: "lua"
   repository: "dbdcx/dbdcx-lua"
 
+- name: "neon"
+  repository: "dbdcx/dbdcx-neon"
+
 - name: "rapidfuzz"
   repository: "dbdcx/dbdcx-rapidfuzz"
 
