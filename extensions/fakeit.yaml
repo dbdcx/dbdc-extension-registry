@@ -5,3 +5,11 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-fakeit/actions/artifacts/17208511652/zip"
       sha256: "d75c375e628781cbb9a6cce78d85258ed9a434efa33aff20830b57223669dc12"
+
+- channel: "release"
+  version: "0.0.1"
+  commit: "8a1929e23b26a4189f1e9d8fbb7ac997257778bf"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-fakeit/releases/download/v0.0.1/fakeit-wasm32-wasip1.wasm"
+      sha256: "d75c375e628781cbb9a6cce78d85258ed9a434efa33aff20830b57223669dc12"
