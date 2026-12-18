@@ -13,3 +13,11 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-tpch/actions/artifacts/17171931106/zip"
       sha256: "18367b5fed831a66f6453bcf6613b712d147c32925fe0f162609259744103942"
+
+- channel: "main"
+  version: "0.0.3"
+  commit: "2d9d5e99683cb745dbe35ba38cd0af7afd9d7058ec4bfd5c38aa3663dd136858"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-tpch/actions/artifacts/17203187182/zip"
+      sha256: "3187a8a5572d60f0f8e01f09d59cbadcae7d6f6b5c491a03f7f9b8177fdb70a7"
