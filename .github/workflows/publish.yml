@@ -18,7 +18,7 @@ concurrency:
 
 env:
     # The SDK whose manifest tool reads the manifests of the files
-    SDK_COMMIT: db4c10008259f10e322586737748eed1d7b69856
+    SDK_COMMIT: 7155f974ea495914a595727515173bcca337013d
 
 jobs:
     publish:
