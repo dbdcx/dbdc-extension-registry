@@ -133,7 +133,7 @@ by version, builds of `main` by when they were published.
 | `<target>_size` | int64 | its size |
 | `<target>_source` | string | the URL that it was downloaded from |
 
-Clients use `https://extensions.dbdcx.dev/` as the base URL for the indexes and artifacts. Paths in the indexes are
+Clients use `https://get.dbdcx.dev/` as the base URL for the indexes and artifacts. Paths in the indexes are
 relative to that base URL. A host takes the file of its target and checks its digest.
 
 ## Running It
@@ -152,13 +152,14 @@ export DBDCX_MANIFEST=$(realpath ../dbdc-extension-sdk/bazel-bin/packages/dbdcx-
 
 ## Setup
 
-- **R2.** A bucket with the public domain `extensions.dbdcx.dev` and an API token that may write and delete objects in
+- **R2.** A bucket with the public domain `get.dbdcx.dev` and an API token that may write and delete objects in
   it. The environment `r2` of this repository has the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` of the
   token, `R2_ACCOUNT_ID` and `R2_BUCKET`. Only `main` may deploy to it.
 - **Branch protection of `main`.** Pull requests with a review and the check `Check`, so that a maintainer merges
   every build.
 - **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` with the header `Range`, exposing
   `Content-Range`, `Content-Length`, `Accept-Ranges` and `ETag`, from the origins of the clients, which the bucket
-  lists: the hub (`https://hub.dbdcx.dev`, `https://dbdc-extension-hub.pages.dev`), DashQL and DBDC Studio, and their
-  dev servers. A new client adds its origin, e.g. with `wrangler r2 bucket cors set`, which replaces the whole list.
+  lists: the hub (`https://dbdcx.dev`, `https://hub.dbdcx.dev`, `https://dbdc-extension-hub.pages.dev`), DashQL and
+  DBDC Studio, and their dev servers. A new client adds its origin, e.g. with `wrangler r2 bucket cors set`, which
+  replaces the whole list.
 - **The SDK** of the manifest tool is a commit in `publish.yml` and `check.yml`, which are updated together.

@@ -10,7 +10,7 @@
 
 The registry of [dbdcx](https://github.com/dbdcx/dbdc-extension-sdk) extensions. `dbdc-extensions.yaml` lists the
 extensions, `extensions/<name>.yaml` their builds. Pull requests add builds, and every push to `main` publishes them to
-R2, with a [Parquet index](https://extensions.dbdcx.dev/dbdcx-extensions.parquet) for the
+R2, with a [Parquet index](https://get.dbdcx.dev/dbdcx-extensions.parquet) for the
 [hub](https://github.com/dbdcx/dbdc-extension-hub) and other clients.
 
 ```sh
