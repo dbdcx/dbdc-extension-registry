@@ -60,7 +60,9 @@ INDEX = "public, max-age=60"  # the Parquet files change with every build
 PARQUET = "application/vnd.apache.parquet"
 # The files of a build by their extension: those of the targets, and the images of the logo of the manifest
 CONTENT_TYPES = {".wasm": "application/wasm", ".svg": "image/svg+xml", ".png": "image/png"}
-THEMES = ("light_theme", "dark_theme")  # of the logo, which has an image for a light theme and maybe a dark one
+# Of the logo: an image for a light theme, and maybe one for a dark theme and a monochrome one, of which hosts use only
+# the alpha channel
+LOGO_IMAGES = ("light_theme", "dark_theme", "monochrome")
 DATA_URL = re.compile(r"data:(image/svg\+xml|image/png);base64,([A-Za-z0-9+/]*={0,2})")
 
 # As the manifest of the SDK has them: a name starts with a letter and does not end with a hyphen
@@ -284,8 +286,8 @@ def release(extension: Extension, build: Build, directory: Path) -> tuple[dict, 
     }
     row |= {field: json.dumps(manifest.get(field, []), ensure_ascii=False)
             for field in ("settings", "functions", "examples")}
-    row |= {f"logo_{theme}": f"{build.prefix(extension.name)}/{logo[theme][0]}" if theme in logo else None
-            for theme in THEMES}
+    row |= {f"logo_{image}": f"{build.prefix(extension.name)}/{logo[image][0]}" if image in logo else None
+            for image in LOGO_IMAGES}
     for target in TARGETS:
         prefix, artifact = target.replace("-", "_"), build.artifacts.get(target, {})
         file = f"{build.prefix(extension.name)}/{extension.name}-{target}.wasm" if artifact else None
@@ -296,15 +298,19 @@ def release(extension: Extension, build: Build, directory: Path) -> tuple[dict, 
 
 
 def logos(where: str, logo: dict) -> dict[str, tuple[str, bytes]]:
-    """The images of the logo of a manifest, which prints them as data URLs, by theme: the name of the file in R2,
-    e.g. logo-light-theme.svg, and its bytes. The manifest tool checked them."""
+    """The images of the logo of a manifest, which prints them as data URLs, by kind: the name of the file in R2,
+    e.g. logo-light-theme.svg, and its bytes. The manifest tool checked them. Images of a newer SDK that this script
+    does not know are left out."""
     images = {}
-    for theme, url in logo.items():
-        match = DATA_URL.fullmatch(url) if theme in THEMES and isinstance(url, str) else None
+    for image, url in logo.items():
+        if image not in LOGO_IMAGES:
+            print(f"{where}: ignores the unknown image {image} of the logo", file=sys.stderr)
+            continue
+        match = DATA_URL.fullmatch(url) if isinstance(url, str) else None
         if not match:
-            raise Invalid(f"{where}: the logo has {theme} {str(url)[:40]!r}, no SVG or PNG for {' or '.join(THEMES)}")
+            raise Invalid(f"{where}: the logo has {image} {str(url)[:40]!r}, no SVG or PNG")
         suffix = {"image/svg+xml": "svg", "image/png": "png"}[match[1]]
-        images[theme] = (f"logo-{theme.replace('_', '-')}.{suffix}", base64.b64decode(match[2]))
+        images[image] = (f"logo-{image.replace('_', '-')}.{suffix}", base64.b64decode(match[2]))
     return images
 
 
@@ -480,7 +486,7 @@ def versions_schema():
                                                                    "commit", "contract", "title", "description")]
     fields.append(pa.field("published", pa.timestamp("ms", tz="UTC"), False))
     fields += [pa.field(column, pa.string(), False) for column in ("settings", "functions", "examples")]
-    fields += [pa.field(f"logo_{theme}", pa.string()) for theme in THEMES]
+    fields += [pa.field(f"logo_{image}", pa.string()) for image in LOGO_IMAGES]
     for target in TARGETS:
         prefix = target.replace("-", "_")
         fields += [pa.field(f"{prefix}_file", pa.string()), pa.field(f"{prefix}_sha256", pa.string()),
@@ -489,7 +495,9 @@ def versions_schema():
 
 
 def read_versions(key: str, data: bytes) -> list[dict]:
-    """The rows of the Parquet file of the builds of an extension, which must have the schema of this script."""
+    """The rows of the Parquet file of the builds of an extension, which must have the schema of this script. Columns
+    that can be null may be missing, as in files written before the script had them, and are null. Unknown columns are an
+    error: writing the file again would lose them."""
     import pyarrow as pa
     import pyarrow.parquet as pq
     try:
@@ -497,11 +505,11 @@ def read_versions(key: str, data: bytes) -> list[dict]:
     except pa.ArrowException as error:
         raise Invalid(f"{key}: cannot be read, so nothing is published: {error}") from None
     schema = versions_schema()
-    # Files written before the logo have no columns of it, and their builds no logo
-    without_logo = pa.schema([field for field in schema if not field.name.startswith("logo_")])
-    if not table.schema.equals(schema) and not table.schema.equals(without_logo):
+    missing = [field.name for field in schema if field.name not in table.schema.names]
+    present = pa.schema([field for field in schema if field.name not in missing])
+    if not table.schema.equals(present) or any(not schema.field(name).nullable for name in missing):
         raise Invalid(f"{key}: has another schema, so nothing is published:\n{table.schema}")
-    return [{f"logo_{theme}": None for theme in THEMES} | row for row in table.to_pylist()]
+    return [dict.fromkeys(missing) | row for row in table.to_pylist()]
 
 
 def by_channel(rows: list[dict]) -> dict[str, list[dict]]:
@@ -525,7 +533,7 @@ def extensions_parquet(extensions: dict[str, Extension], rows: dict[str, list[di
     import pyarrow as pa
     fields = [pa.field(column, pa.string(), False) for column in ("name", "channel", "repository", "version", "commit",
                                                                    "title", "description", "versions_file")]
-    fields += [pa.field(f"logo_{theme}", pa.string()) for theme in THEMES]
+    fields += [pa.field(f"logo_{image}", pa.string()) for image in LOGO_IMAGES]
     fields += [pa.field("versions", pa.int32(), False), pa.field("published", pa.timestamp("ms", tz="UTC"), False)]
     extension_rows = []
     for name, extension in sorted(extensions.items()):
@@ -543,7 +551,7 @@ def extensions_parquet(extensions: dict[str, Extension], rows: dict[str, list[di
                 "title": latest["title"],
                 "description": latest["description"],
                 "versions_file": versions_key(name),
-                **{f"logo_{theme}": latest[f"logo_{theme}"] for theme in THEMES},
+                **{f"logo_{image}": latest[f"logo_{image}"] for image in LOGO_IMAGES},
                 "versions": len(builds),
                 "published": latest["published"],
             })
@@ -593,7 +601,7 @@ def publish(storage) -> list[str]:
     # The files of the builds and extensions that left the lists, after the Parquet files no longer name them
     listed = {versions_key(name) for name in extensions}
     listed |= {row[column] for name in extensions for row in rows[name] for column in
-               [f"{target.replace('-', '_')}_file" for target in TARGETS] + [f"logo_{theme}" for theme in THEMES]
+               [f"{target.replace('-', '_')}_file" for target in TARGETS] + [f"logo_{image}" for image in LOGO_IMAGES]
                if row[column]}
     for key in sorted(key for key in uploaded if key.startswith("extensions/") and key not in listed):
         storage.delete(key)
