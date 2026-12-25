@@ -1,6 +1,27 @@
 # The extensions of the registry: the name, which is that of the manifest of the extension, and the repository that
 # builds it. extensions/<name>.yaml lists its builds; `registry.py add` adds one.
 
+- name: "arcgis"
+  repository: "dbdcx/dbdcx-arcgis"
+
+- name: "bts"
+  repository: "dbdcx/dbdcx-bts"
+
+- name: "climatetrace"
+  repository: "dbdcx/dbdcx-climatetrace"
+
+- name: "climatewatch"
+  repository: "dbdcx/dbdcx-climatewatch"
+
+- name: "eia"
+  repository: "dbdcx/dbdcx-eia"
+
+- name: "elexon"
+  repository: "dbdcx/dbdcx-elexon"
+
+- name: "entsog"
+  repository: "dbdcx/dbdcx-entsog"
+
 - name: "excel"
   repository: "dbdcx/dbdcx-excel"
 
@@ -10,11 +31,35 @@
 - name: "gsheets"
   repository: "dbdcx/dbdcx-gsheets"
 
+- name: "hifld"
+  repository: "dbdcx/dbdcx-hifld"
+
+- name: "hud"
+  repository: "dbdcx/dbdcx-hud"
+
 - name: "lua"
   repository: "dbdcx/dbdcx-lua"
 
 - name: "neon"
   repository: "dbdcx/dbdcx-neon"
+
+- name: "neso"
+  repository: "dbdcx/dbdcx-neso"
+
+- name: "nifc"
+  repository: "dbdcx/dbdcx-nifc"
+
+- name: "noaa-space-weather"
+  repository: "dbdcx/dbdcx-noaa-space-weather"
+
+- name: "nve"
+  repository: "dbdcx/dbdcx-nve"
+
+- name: "nws"
+  repository: "dbdcx/dbdcx-nws"
+
+- name: "pegelonline"
+  repository: "dbdcx/dbdcx-pegelonline"
 
 - name: "rapidfuzz"
   repository: "dbdcx/dbdcx-rapidfuzz"
@@ -27,6 +72,21 @@
 
 - name: "tpch"
   repository: "dbdcx/dbdcx-tpch"
+
+- name: "trino"
+  repository: "dbdcx/dbdcx-trino"
+
+- name: "us-census"
+  repository: "dbdcx/dbdcx-us-census"
+
+- name: "usace"
+  repository: "dbdcx/dbdcx-usace"
+
+- name: "usfws"
+  repository: "dbdcx/dbdcx-usfws"
+
+- name: "usgs"
+  repository: "dbdcx/dbdcx-usgs"
 
 - name: "webbed"
   repository: "dbdcx/dbdcx-webbed"

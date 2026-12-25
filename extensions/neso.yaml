@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "35b5044853a45243d8c646784afec5948d6b4fe8"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-neso/releases/download/v0.0.2/neso-wasm32-wasip1.wasm"
+      sha256: "49ad30531c6c5b30e7a749738dd6d2e830ee8b91fd1a565397f497870aa7e601"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "35b5044853a45243d8c646784afec5948d6b4fe8"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-neso/actions/artifacts/17875638761/zip"
+      sha256: "49ad30531c6c5b30e7a749738dd6d2e830ee8b91fd1a565397f497870aa7e601"

@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "aeff6ddbab271e2f6808e087cf385a6bec199059"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-eia/releases/download/v0.0.2/eia-wasm32-wasip1.wasm"
+      sha256: "5b33f00a76dbe65597ef8aad4f0a5e2f49f031c65073315c1de8366a02130d1b"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "aeff6ddbab271e2f6808e087cf385a6bec199059"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-eia/actions/artifacts/17874687086/zip"
+      sha256: "5b33f00a76dbe65597ef8aad4f0a5e2f49f031c65073315c1de8366a02130d1b"

@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-neon/actions/artifacts/17220810863/zip"
       sha256: "c522dcd7cb79612e9624f84be12844e8c0e20bdf05dae4f2602ed2e4171cad36"
+
+- channel: "release"
+  version: "0.1.1"
+  commit: "39b52cc77e21ccd09b263ea3309d7aa009ab4bca"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-neon/releases/download/v0.1.1/neon-wasm32-wasip1.wasm"
+      sha256: "a441db7410ab40eb50bf834a780fbb59b0fd52bd27a93a02aae7c34a566a8396"
+
+- channel: "main"
+  version: "0.1.1"
+  commit: "39b52cc77e21ccd09b263ea3309d7aa009ab4bca"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-neon/actions/artifacts/17875270426/zip"
+      sha256: "a441db7410ab40eb50bf834a780fbb59b0fd52bd27a93a02aae7c34a566a8396"

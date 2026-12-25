@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "9e01f18f245eb1d57eb726149af27ecf8746c8ad"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-bts/releases/download/v0.0.2/bts-wasm32-wasip1.wasm"
+      sha256: "1a5f55d12b017dc0b2162acfe7334ed4e492df2820f8b86d1ebb7ddf458c3d7e"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "9e01f18f245eb1d57eb726149af27ecf8746c8ad"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-bts/actions/artifacts/17874269688/zip"
+      sha256: "1a5f55d12b017dc0b2162acfe7334ed4e492df2820f8b86d1ebb7ddf458c3d7e"

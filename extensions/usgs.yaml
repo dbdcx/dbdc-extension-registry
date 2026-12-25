@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "352b4da04247d613ac892bd8399f51ef966d32cc"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-usgs/releases/download/v0.0.2/usgs-wasm32-wasip1.wasm"
+      sha256: "afa7b92caea5ab6a4480aa2d5f51993d59864da6f53764a946980e3ed0593734"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "352b4da04247d613ac892bd8399f51ef966d32cc"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-usgs/actions/artifacts/17875742322/zip"
+      sha256: "afa7b92caea5ab6a4480aa2d5f51993d59864da6f53764a946980e3ed0593734"

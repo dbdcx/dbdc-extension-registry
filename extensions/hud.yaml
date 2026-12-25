@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "b5c48e47c8eb3d8a8fff034134bb951f78161f52"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-hud/releases/download/v0.0.2/hud-wasm32-wasip1.wasm"
+      sha256: "bf2fbdc5e736c1f0021212b13bc1799938d55fab32fa5194b98955a6bd5ad3bb"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "b5c48e47c8eb3d8a8fff034134bb951f78161f52"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-hud/actions/artifacts/17874674187/zip"
+      sha256: "bf2fbdc5e736c1f0021212b13bc1799938d55fab32fa5194b98955a6bd5ad3bb"

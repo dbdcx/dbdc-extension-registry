@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "07084b38ce00f45b497e48c5d0f8a0536a80bc3b"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-climatetrace/releases/download/v0.0.2/climatetrace-wasm32-wasip1.wasm"
+      sha256: "261228e15806ace1b465874ff434338b6648c2258543f1b475b8d567ea082007"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "07084b38ce00f45b497e48c5d0f8a0536a80bc3b"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-climatetrace/actions/artifacts/17875311116/zip"
+      sha256: "261228e15806ace1b465874ff434338b6648c2258543f1b475b8d567ea082007"

@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "0ba799462f418417a83990396a1730b50183a585"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-entsog/releases/download/v0.0.2/entsog-wasm32-wasip1.wasm"
+      sha256: "0a5d9299089e844f01fa6354fc6e5da46be93cfc9f4cad3ea32da0ec3ec702db"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "0ba799462f418417a83990396a1730b50183a585"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-entsog/actions/artifacts/17874967509/zip"
+      sha256: "0a5d9299089e844f01fa6354fc6e5da46be93cfc9f4cad3ea32da0ec3ec702db"
