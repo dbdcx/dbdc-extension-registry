@@ -88,7 +88,8 @@ verify is left out of it and fails the run, which publishes the others. A Parque
 its builds, so the next run uploads the files of a failed run again, which are the same. A build that leaves the lists
 leaves the Parquet files, and then its files leave R2; the files of a build that does not verify are deleted too, the
 next run uploads them again. If the Parquet file of an extension cannot be read, or has another schema, the run fails
-and writes nothing; a file from before the logo, without its columns, is read with no logos.
+and writes nothing. Only columns that can be null may be missing, e.g. in a file from before the logo, and are read as
+null, so a new column of that kind needs no migration.
 Every file has its manifest, and its path the channel and the commit, so the Parquet files can be made again from the
 files in R2.
 
@@ -96,13 +97,14 @@ files in R2.
 dbdcx-extensions.parquet                                      the extensions, cached for a minute
 extensions/<name>/dbdcx-extension-versions.parquet            the builds of an extension, cached for a minute
 extensions/<name>/<channel>/<commit>/<name>-<target>.wasm     the files, which never change
-extensions/<name>/<channel>/<commit>/logo-<theme>.<svg|png>   the images of the logo, which never change
+extensions/<name>/<channel>/<commit>/logo-<image>.<svg|png>   the images of the logo, which never change
 ```
 
 The logo of a manifest has an image for a light theme, `logo-light-theme.svg` or `.png`, and maybe one for a dark
-theme, `logo-dark-theme.svg` or `.png`, for which hosts otherwise take the one for a light theme. The manifest tool
-checks them: small, square, and SVGs without scripts. They have the content type of their format, so a page shows
-them with `<img src>`.
+theme, `logo-dark-theme.svg` or `.png`, for which hosts otherwise take the one for a light theme. From contract
+0.3.0 it may also have `logo-monochrome.svg`, for hosts that draw the logo in a color of their own: they use only its
+alpha channel, e.g. as a CSS mask. The manifest tool checks them: small, square, and SVGs without scripts. They have the
+content type of their format, so a page shows them with `<img src>`. Other images of a logo, of a newer SDK, are ignored.
 
 `dbdcx-extensions.parquet` has a row of every channel of an extension that has builds in it, with its latest build:
 of `release` the newest version that is no pre-release, if there is one, of `main` the build published last.
@@ -112,7 +114,7 @@ of `release` the newest version that is no pre-release, if there is one, of `mai
 | `name`, `channel`, `repository` | string | |
 | `version`, `commit`, `title`, `description` | string | of the latest build |
 | `versions_file` | string | the `dbdcx-extension-versions.parquet` of the extension |
-| `logo_light_theme`, `logo_dark_theme` | string | the images of the logo of the latest build in R2; null without one |
+| `logo_light_theme`, `logo_dark_theme`, `logo_monochrome` | string | the images of the logo of the latest build in R2; null without one |
 | `versions` | int32 | the number of builds in the channel |
 | `published` | timestamp (ms, UTC) | when the latest build was published |
 
@@ -127,7 +129,7 @@ by version, builds of `main` by when they were published.
 | `title`, `description` | string | |
 | `published` | timestamp (ms, UTC) | |
 | `settings`, `functions`, `examples` | string | JSON, as in the manifest |
-| `logo_light_theme`, `logo_dark_theme` | string | the images of the logo in R2; null without one |
+| `logo_light_theme`, `logo_dark_theme`, `logo_monochrome` | string | the images of the logo in R2; null without one |
 | `<target>_file` | string | the file in R2, e.g. `wasm32_wasip1_file`; null without a file of the target |
 | `<target>_sha256` | string | its digest |
 | `<target>_size` | int64 | its size |

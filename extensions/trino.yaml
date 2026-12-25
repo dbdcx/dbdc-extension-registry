@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.1.0"
+  commit: "ac0ac81fb130f227eb3f9d23cf47a55da5c8ded2"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-trino/releases/download/v0.1.0/trino-wasm32-wasip1.wasm"
+      sha256: "14b8c1b3199c03182e2a81b88f03f1242a5b6ba17d8ef7b4075b7cd8f5ac59bb"
+
+- channel: "main"
+  version: "0.1.0"
+  commit: "ac0ac81fb130f227eb3f9d23cf47a55da5c8ded2"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-trino/actions/artifacts/17875639562/zip"
+      sha256: "14b8c1b3199c03182e2a81b88f03f1242a5b6ba17d8ef7b4075b7cd8f5ac59bb"

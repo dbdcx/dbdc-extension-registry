@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "74c3ffa0e106b967339f5686db9e0bd7f578ef8b"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-hifld/releases/download/v0.0.2/hifld-wasm32-wasip1.wasm"
+      sha256: "d0c8d5baa4be5bdb17a081f5e5016852c344721386aa7fd4fc9fae61770fab4f"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "74c3ffa0e106b967339f5686db9e0bd7f578ef8b"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-hifld/actions/artifacts/17876096023/zip"
+      sha256: "d0c8d5baa4be5bdb17a081f5e5016852c344721386aa7fd4fc9fae61770fab4f"

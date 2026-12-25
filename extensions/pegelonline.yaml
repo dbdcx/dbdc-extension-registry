@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "17d021bff3c219651bc315823cc217534b45eb68"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-pegelonline/releases/download/v0.0.2/pegelonline-wasm32-wasip1.wasm"
+      sha256: "7895d88261bf72d424b10b5a51c23b59e06f3e23c31b68db6b59cd53c9fba30f"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "17d021bff3c219651bc315823cc217534b45eb68"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-pegelonline/actions/artifacts/17875184694/zip"
+      sha256: "7895d88261bf72d424b10b5a51c23b59e06f3e23c31b68db6b59cd53c9fba30f"
