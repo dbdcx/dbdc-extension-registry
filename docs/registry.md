@@ -133,7 +133,8 @@ by version, builds of `main` by when they were published.
 | `<target>_size` | int64 | its size |
 | `<target>_source` | string | the URL that it was downloaded from |
 
-Paths are relative to the root of the bucket. A host takes the file of its target and checks its digest.
+Clients use `https://extensions.dbdcx.dev/` as the base URL for the indexes and artifacts. Paths in the indexes are
+relative to that base URL. A host takes the file of its target and checks its digest.
 
 ## Running It
 
@@ -151,9 +152,9 @@ export DBDCX_MANIFEST=$(realpath ../dbdc-extension-sdk/bazel-bin/packages/dbdcx-
 
 ## Setup
 
-- **R2.** A bucket with a public domain, and an API token that may write and delete objects in it. The environment
-  `r2` of this repository has the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` of the token, `R2_ACCOUNT_ID`
-  and `R2_BUCKET`. Only `main` may deploy to it.
+- **R2.** A bucket with the public domain `extensions.dbdcx.dev` and an API token that may write and delete objects in
+  it. The environment `r2` of this repository has the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` of the
+  token, `R2_ACCOUNT_ID` and `R2_BUCKET`. Only `main` may deploy to it.
 - **Branch protection of `main`.** Pull requests with a review and the check `Check`, so that a maintainer merges
   every build.
 - **CORS of the bucket**, for clients in the browser: `GET` and `HEAD` with the header `Range`, exposing
