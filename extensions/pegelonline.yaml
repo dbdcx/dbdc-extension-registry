@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-pegelonline/actions/artifacts/17911154485/zip"
       sha256: "c596391234ab60c6ff91eda2be8b06a4cfd52289520e0d5ee4f5a7638cb8738f"
+
+- channel: "release"
+  version: "0.0.4"
+  commit: "2ede574c985894299988a11361016c949951cfb3"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-pegelonline/releases/download/v0.0.4/pegelonline-wasm32-wasip1.wasm"
+      sha256: "c726191af9c5472807b6c2649a8f0f48d65d36c2d00e1fbd76626761a065657e"
+
+- channel: "main"
+  version: "0.0.4"
+  commit: "2ede574c985894299988a11361016c949951cfb3"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-pegelonline/actions/artifacts/17922760540/zip"
+      sha256: "c726191af9c5472807b6c2649a8f0f48d65d36c2d00e1fbd76626761a065657e"

@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-trino/actions/artifacts/17912547420/zip"
       sha256: "a1d4c9e2fea1c68ab7a40a406e8d124b5d40832c72bcb7dac945d1d146438485"
+
+- channel: "release"
+  version: "0.1.2"
+  commit: "24175db86a82afa8dfdc104c0e50b263e609604b"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-trino/releases/download/v0.1.2/trino-wasm32-wasip1.wasm"
+      sha256: "0289b12b211e2912e51f54da372ba1efcbd200f4e5334b891f4a6cb692e0023d"
+
+- channel: "main"
+  version: "0.1.2"
+  commit: "24175db86a82afa8dfdc104c0e50b263e609604b"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-trino/actions/artifacts/17922781351/zip"
+      sha256: "0289b12b211e2912e51f54da372ba1efcbd200f4e5334b891f4a6cb692e0023d"
