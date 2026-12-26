@@ -53,3 +53,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-lua/actions/artifacts/17913130689/zip"
       sha256: "304885b593d9fe9ae1fe8aaf73da99124c6de5688bfbff4062de8a9cf1ca25ad"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "420912c34dfc6b8d47fd6ebb9a0fe162fd61cd98"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-lua/releases/download/v0.0.5/lua-wasm32-wasip1.wasm"
+      sha256: "0431f585e431ac88f145e52c3b244ddef18771bf4ccbbf03c74f311a1806163e"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "420912c34dfc6b8d47fd6ebb9a0fe162fd61cd98"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-lua/actions/artifacts/17916045665/zip"
+      sha256: "0431f585e431ac88f145e52c3b244ddef18771bf4ccbbf03c74f311a1806163e"
