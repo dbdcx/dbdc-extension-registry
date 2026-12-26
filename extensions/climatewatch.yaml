@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-climatewatch/actions/artifacts/17911418362/zip"
       sha256: "76c193c783769f7de00a0161120c6be74fc77afd0071679d84e398f436234997"
+
+- channel: "release"
+  version: "0.0.4"
+  commit: "464fd76e35a7105b81aedf54e721957cfa739965"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-climatewatch/releases/download/v0.0.4/climatewatch-wasm32-wasip1.wasm"
+      sha256: "3ababd1be662753ce6e1f6ef390641cac6076267f2cfe126b4365f01c420dbe3"
+
+- channel: "main"
+  version: "0.0.4"
+  commit: "464fd76e35a7105b81aedf54e721957cfa739965"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-climatewatch/actions/artifacts/17922166731/zip"
+      sha256: "3ababd1be662753ce6e1f6ef390641cac6076267f2cfe126b4365f01c420dbe3"

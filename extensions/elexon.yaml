@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-elexon/actions/artifacts/17911742695/zip"
       sha256: "8ce02b16374847efd2b8c9874f7cd34656fb2cb8f98a438f65c9429e95933579"
+
+- channel: "release"
+  version: "0.0.4"
+  commit: "4efbcd9a56742534fc9cd14acc25f15a5773d0a6"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-elexon/releases/download/v0.0.4/elexon-wasm32-wasip1.wasm"
+      sha256: "9f8e00cfc3ea8cdc7ea5380a5633819da5140edc00e5bfa9dc5b8faee3f1fedf"
+
+- channel: "main"
+  version: "0.0.4"
+  commit: "4efbcd9a56742534fc9cd14acc25f15a5773d0a6"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-elexon/actions/artifacts/17921809092/zip"
+      sha256: "9f8e00cfc3ea8cdc7ea5380a5633819da5140edc00e5bfa9dc5b8faee3f1fedf"

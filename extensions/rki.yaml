@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-rki/actions/artifacts/17912012164/zip"
       sha256: "a3dd2f6b5285fd188e8ee5cf0cfc1930ead1875ad6a40697e0983551fb0c41fa"
+
+- channel: "release"
+  version: "0.0.2"
+  commit: "817510d2294fabf5fce5e1c9c202583205039aeb"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-rki/releases/download/v0.0.2/rki-wasm32-wasip1.wasm"
+      sha256: "50ffb7a2f0151c170ff26db0434e5c64d8251970fa67881590b55a8206057d3d"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "817510d2294fabf5fce5e1c9c202583205039aeb"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-rki/actions/artifacts/17921309182/zip"
+      sha256: "50ffb7a2f0151c170ff26db0434e5c64d8251970fa67881590b55a8206057d3d"

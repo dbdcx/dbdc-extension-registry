@@ -45,3 +45,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-stochastic/actions/artifacts/17912402310/zip"
       sha256: "e22641f693d5b90179af2625a7f366249aa61842ff311dc1a80e7722e079eb46"
+
+- channel: "release"
+  version: "0.0.4"
+  commit: "ba12437d0762959114f0016a9323053fdbd5905c"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-stochastic/releases/download/v0.0.4/stochastic-wasm32-wasip1.wasm"
+      sha256: "e815c972479a7aacd9496146821c6091bb12c4070f29220ca1273b7d32130ce0"
+
+- channel: "main"
+  version: "0.0.4"
+  commit: "ba12437d0762959114f0016a9323053fdbd5905c"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-stochastic/actions/artifacts/17922490618/zip"
+      sha256: "e815c972479a7aacd9496146821c6091bb12c4070f29220ca1273b7d32130ce0"

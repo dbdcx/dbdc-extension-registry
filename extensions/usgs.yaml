@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-usgs/actions/artifacts/17912183167/zip"
       sha256: "68aac0a31cef4f3b445647fa943ee33ae7a4aade52d9182af88e4f399b7fb7bb"
+
+- channel: "release"
+  version: "0.0.4"
+  commit: "61647108cfbb44e3ce0ff8edf5ffd12b12e6240f"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-usgs/releases/download/v0.0.4/usgs-wasm32-wasip1.wasm"
+      sha256: "dfd3bd45a6efc22b73a6531318a1424f21527a001333adbca7fbd28bb18dd728"
+
+- channel: "main"
+  version: "0.0.4"
+  commit: "61647108cfbb44e3ce0ff8edf5ffd12b12e6240f"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-usgs/actions/artifacts/17921734139/zip"
+      sha256: "dfd3bd45a6efc22b73a6531318a1424f21527a001333adbca7fbd28bb18dd728"

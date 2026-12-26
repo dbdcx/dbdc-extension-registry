@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-neso/actions/artifacts/17911733752/zip"
       sha256: "d50a2656eec5481d116d581c9acf0c820536c84779baafd5e357e8a85c9e3625"
+
+- channel: "release"
+  version: "0.0.4"
+  commit: "f0a879ed61e0f2f2e65fcd00bd41896a7a782790"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-neso/releases/download/v0.0.4/neso-wasm32-wasip1.wasm"
+      sha256: "851d58624c0c980d5fa19a110a7884bd0e5059633f07d13d8b56f677c55a72d2"
+
+- channel: "main"
+  version: "0.0.4"
+  commit: "f0a879ed61e0f2f2e65fcd00bd41896a7a782790"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-neso/actions/artifacts/17922541052/zip"
+      sha256: "851d58624c0c980d5fa19a110a7884bd0e5059633f07d13d8b56f677c55a72d2"

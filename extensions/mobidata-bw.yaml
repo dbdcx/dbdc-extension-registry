@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-mobidata-bw/actions/artifacts/17911638937/zip"
       sha256: "b3697051470bca7403b4189c1d400f66bda7eaf34c433d9e443afbc871641399"
+
+- channel: "release"
+  version: "0.0.2"
+  commit: "424ac3b53e0bc5632300d8222ab599767ef49f3c"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-mobidata-bw/releases/download/v0.0.2/mobidata-bw-wasm32-wasip1.wasm"
+      sha256: "50975d4c95cb07e6e322d49152c9b38ca0337cae357d872e2caf578cb9ad8ba5"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "424ac3b53e0bc5632300d8222ab599767ef49f3c"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-mobidata-bw/actions/artifacts/17921629335/zip"
+      sha256: "50975d4c95cb07e6e322d49152c9b38ca0337cae357d872e2caf578cb9ad8ba5"
