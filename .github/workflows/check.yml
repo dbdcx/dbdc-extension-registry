@@ -22,7 +22,7 @@ jobs:
             # The SDK whose manifest tool reads the manifests of the files, the same as that of publish.yml
             - uses: ./.github/actions/manifest-tool
               with:
-                  sdk: 072c05a14f14ba8d6c8f8dbfa9366fe7a9794417
+                  sdk: e2fa46c3f42d397f1f97098b23a0d6fd1ced8dca
 
             - uses: astral-sh/setup-uv@v10.4.2
 
