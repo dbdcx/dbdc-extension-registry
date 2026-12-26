@@ -45,3 +45,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-hud/actions/artifacts/17921764010/zip"
       sha256: "328e17f22ada4a5dc36a0d439cd371e41f75c9dedb7b4be08c53400639844752"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "9da63bac704d28fdd348d9427f3ff791df3150ca"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-hud/releases/download/v0.0.5/hud-wasm32-wasip1.wasm"
+      sha256: "f772c75f946da1028c4c72b8c553ca2920cc1162f084bf8b05acada4913bc5ea"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "9da63bac704d28fdd348d9427f3ff791df3150ca"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-hud/actions/artifacts/17927771313/zip"
+      sha256: "f772c75f946da1028c4c72b8c553ca2920cc1162f084bf8b05acada4913bc5ea"

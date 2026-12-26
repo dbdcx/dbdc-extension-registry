@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-unfallatlas/actions/artifacts/17922193228/zip"
       sha256: "3ea5c7ba4e49d0c39c50db0472a0f690cc0bbf17e6948eba67a6184b385a0059"
+
+- channel: "release"
+  version: "0.0.3"
+  commit: "d15674b448f0ca2d4b56abf5a2834dc3ba620940"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-unfallatlas/releases/download/v0.0.3/unfallatlas-wasm32-wasip1.wasm"
+      sha256: "296b3b9b7a4b62a8f127f155be5102ed45ef91e33609685a74648a58fd311c16"
+
+- channel: "main"
+  version: "0.0.3"
+  commit: "d15674b448f0ca2d4b56abf5a2834dc3ba620940"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-unfallatlas/actions/artifacts/17927229885/zip"
+      sha256: "296b3b9b7a4b62a8f127f155be5102ed45ef91e33609685a74648a58fd311c16"

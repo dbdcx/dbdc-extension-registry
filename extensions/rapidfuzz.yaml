@@ -61,3 +61,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-rapidfuzz/actions/artifacts/17922141574/zip"
       sha256: "d129ad2dae68fade67bb6898c39aa6c1a7116152ec53135a8b3aa772641c4283"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "12eb1f73ab76048ff09e82ee8165057d59074296"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-rapidfuzz/releases/download/v0.0.5/rapidfuzz-wasm32-wasip1.wasm"
+      sha256: "1f3f72595662e42ed68f16cce831dfba9d52a6d408900322afa407d0e2f68830"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "12eb1f73ab76048ff09e82ee8165057d59074296"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-rapidfuzz/actions/artifacts/17928135651/zip"
+      sha256: "1f3f72595662e42ed68f16cce831dfba9d52a6d408900322afa407d0e2f68830"

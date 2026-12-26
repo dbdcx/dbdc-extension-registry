@@ -29,3 +29,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-bundesbank/actions/artifacts/17921478357/zip"
       sha256: "64f443c9f3d8b36dbf268bebcbd59d2fe24f04950b0db12b45decc3e2a170649"
+
+- channel: "release"
+  version: "0.0.3"
+  commit: "38011fc2c3ea77f92d9d53137edfd50c74e7e238"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-bundesbank/releases/download/v0.0.3/bundesbank-wasm32-wasip1.wasm"
+      sha256: "6d7596889e34587049824c07195738552f7eaac5324f772823cd6db50372c6a6"
+
+- channel: "main"
+  version: "0.0.3"
+  commit: "38011fc2c3ea77f92d9d53137edfd50c74e7e238"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-bundesbank/actions/artifacts/17926737472/zip"
+      sha256: "6d7596889e34587049824c07195738552f7eaac5324f772823cd6db50372c6a6"

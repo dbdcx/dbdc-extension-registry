@@ -45,3 +45,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-hifld/actions/artifacts/17921224500/zip"
       sha256: "e1ab910a42eeb27c4fd0a9aa3c230d04a06087baf55ff213966aef702a74e198"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "de1d8f17c9048eb404a487eb362c254395e0ade9"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-hifld/releases/download/v0.0.5/hifld-wasm32-wasip1.wasm"
+      sha256: "1a8b932bb552a9a608c25a0b6b7c84f5e2d466a5bbef4eab7c5c5fee5c5893b6"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "de1d8f17c9048eb404a487eb362c254395e0ade9"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-hifld/actions/artifacts/17926528677/zip"
+      sha256: "1a8b932bb552a9a608c25a0b6b7c84f5e2d466a5bbef4eab7c5c5fee5c5893b6"
