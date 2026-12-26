@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-abgeordnetenwatch/actions/artifacts/17911528495/zip"
       sha256: "f210aa58819ba447ac03901777d7640744f48ce7ffddecbacc2214aebbae7727"
+
+- channel: "release"
+  version: "0.0.2"
+  commit: "b36eb685515a698aa0217ca2a7d0d62cc2d8d1e2"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-abgeordnetenwatch/releases/download/v0.0.2/abgeordnetenwatch-wasm32-wasip1.wasm"
+      sha256: "e6ab9aa2aec968dcae831956ca41697472d7d57f3c5b890a2ee3560ab84969e2"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "b36eb685515a698aa0217ca2a7d0d62cc2d8d1e2"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-abgeordnetenwatch/actions/artifacts/17921906503/zip"
+      sha256: "e6ab9aa2aec968dcae831956ca41697472d7d57f3c5b890a2ee3560ab84969e2"

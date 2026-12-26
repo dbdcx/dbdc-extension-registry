@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-autobahn/actions/artifacts/17911878674/zip"
       sha256: "252dd8621f1ede5ac0eb670d4dcc46788688a9eff4ea5e623bf64fa7c244b6db"
+
+- channel: "release"
+  version: "0.0.2"
+  commit: "a25b880c0b5d0b8ef1dede6b2a8e842a43864a78"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-autobahn/releases/download/v0.0.2/autobahn-wasm32-wasip1.wasm"
+      sha256: "5870853a6e11148f73717ff4b0c5ae0dede8748ee3bfc800090de838e2be6226"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "a25b880c0b5d0b8ef1dede6b2a8e842a43864a78"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-autobahn/actions/artifacts/17922240294/zip"
+      sha256: "5870853a6e11148f73717ff4b0c5ae0dede8748ee3bfc800090de838e2be6226"
