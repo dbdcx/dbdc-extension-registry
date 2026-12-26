@@ -61,3 +61,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-gsheets/actions/artifacts/17922432467/zip"
       sha256: "848e0d9a4f534d2965840e0680526766db5f14e193d13807f57c311fc116afdc"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "e52c03db574228a90654ad93f1b5b1300dd93721"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-gsheets/releases/download/v0.0.5/gsheets-wasm32-wasip1.wasm"
+      sha256: "8feb89555ccf40048ca762209b9dbbc4275afea66f745b55d1a37cacc0e626d3"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "e52c03db574228a90654ad93f1b5b1300dd93721"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-gsheets/actions/artifacts/17927816360/zip"
+      sha256: "8feb89555ccf40048ca762209b9dbbc4275afea66f745b55d1a37cacc0e626d3"

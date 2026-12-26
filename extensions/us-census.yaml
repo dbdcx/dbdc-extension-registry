@@ -45,3 +45,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-us-census/actions/artifacts/17922081294/zip"
       sha256: "fc379fcf873356a31bf5d104e1d4539ddd09e345a6574c31d55e67c23c561354"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "41fba9ca3f4ef217931a671be365ccb16224650d"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-us-census/releases/download/v0.0.5/us-census-wasm32-wasip1.wasm"
+      sha256: "84ef449636debf18d69835e0cc6c394d6700c8e45d6152b8ceffdb65ba30648c"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "41fba9ca3f4ef217931a671be365ccb16224650d"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-us-census/actions/artifacts/17927446959/zip"
+      sha256: "84ef449636debf18d69835e0cc6c394d6700c8e45d6152b8ceffdb65ba30648c"

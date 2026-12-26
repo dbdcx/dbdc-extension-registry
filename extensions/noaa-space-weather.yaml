@@ -45,3 +45,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-noaa-space-weather/actions/artifacts/17922447553/zip"
       sha256: "9664bdcca80ba51896b6dd122e9ba0eb1607a98744d38051944460924f80d218"
+
+- channel: "release"
+  version: "0.0.5"
+  commit: "02cf8101063212878d8fbdc0fbfc9c755c007fa7"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-noaa-space-weather/releases/download/v0.0.5/noaa-space-weather-wasm32-wasip1.wasm"
+      sha256: "3c3981266b07eeddd38a22a5cddb2c47d312aa9ad17dc799878ce4db2c41e988"
+
+- channel: "main"
+  version: "0.0.5"
+  commit: "02cf8101063212878d8fbdc0fbfc9c755c007fa7"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-noaa-space-weather/actions/artifacts/17926802999/zip"
+      sha256: "3c3981266b07eeddd38a22a5cddb2c47d312aa9ad17dc799878ce4db2c41e988"
