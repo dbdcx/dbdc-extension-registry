@@ -527,34 +527,32 @@ def versions_parquet(rows: list[dict]) -> bytes:
 
 
 def extensions_parquet(extensions: dict[str, Extension], rows: dict[str, list[dict]]) -> bytes:
-    """One row of every channel of an extension with a build: the title, description, logo, version and commit of its
-    latest build, and where the Parquet file of all builds is. The latest release is the newest that is no
-    pre-release, if the extension has one; the latest build of another channel is the one published last."""
+    """One row of every extension with a build: its title, description and logo, where the Parquet file of its builds
+    is, and when a build was last published. The title and the description are those of the latest release, or of the
+    latest build of main without one; so is the logo, but if that release has none, the latest build of main gives it.
+    The latest release is the newest that is no pre-release, if the extension has one."""
     import pyarrow as pa
-    fields = [pa.field(column, pa.string(), False) for column in ("name", "channel", "repository", "version", "commit",
-                                                                   "title", "description", "versions_file")]
+    fields = [pa.field(column, pa.string(), False) for column in ("name", "repository", "title", "description",
+                                                                   "versions_file")]
     fields += [pa.field(f"logo_{image}", pa.string()) for image in LOGO_IMAGES]
-    fields += [pa.field("versions", pa.int32(), False), pa.field("published", pa.timestamp("ms", tz="UTC"), False)]
+    fields.append(pa.field("published", pa.timestamp("ms", tz="UTC"), False))
     extension_rows = []
     for name, extension in sorted(extensions.items()):
-        for channel, builds in by_channel(rows[name]).items():
-            if not builds:
-                continue
-            latest = next((build for build in builds if precedence(build["version"])[3] or channel != "release"),
-                          builds[0])
-            extension_rows.append({
-                "name": name,
-                "channel": channel,
-                "repository": extension.repository,
-                "version": latest["version"],
-                "commit": latest["commit"],
-                "title": latest["title"],
-                "description": latest["description"],
-                "versions_file": versions_key(name),
-                **{f"logo_{image}": latest[f"logo_{image}"] for image in LOGO_IMAGES},
-                "versions": len(builds),
-                "published": latest["published"],
-            })
+        if not rows[name]:
+            continue
+        # The latest build of every channel that has one, the release first
+        latest = [next((build for build in builds if precedence(build["version"])[3] or channel != "release"), builds[0])
+                  for channel, builds in by_channel(rows[name]).items() if builds]
+        logo = next((build for build in latest if build["logo_light_theme"]), latest[0])
+        extension_rows.append({
+            "name": name,
+            "repository": extension.repository,
+            "title": latest[0]["title"],
+            "description": latest[0]["description"],
+            "versions_file": versions_key(name),
+            **{f"logo_{image}": logo[f"logo_{image}"] for image in LOGO_IMAGES},
+            "published": max(build["published"] for build in rows[name]),
+        })
     return parquet(pa.schema(fields), extension_rows)
 
 

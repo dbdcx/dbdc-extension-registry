@@ -106,17 +106,18 @@ theme, `logo-dark-theme.svg` or `.png`, for which hosts otherwise take the one f
 alpha channel, e.g. as a CSS mask. The manifest tool checks them: small, square, and SVGs without scripts. They have the
 content type of their format, so a page shows them with `<img src>`. Other images of a logo, of a newer SDK, are ignored.
 
-`dbdcx-extensions.parquet` has a row of every channel of an extension that has builds in it, with its latest build:
-of `release` the newest version that is no pre-release, if there is one, of `main` the build published last.
+`dbdcx-extensions.parquet` has a row of every extension that has builds. The title and the description are those of the
+latest release, the newest version that is no pre-release, if there is one, or of the build of `main` published last
+without a release. The logo is that of the same build, or of the latest build of `main` if the release has none. The
+channels, versions and commits are only in the Parquet file of the builds.
 
 | Column | Type | |
 | --- | --- | --- |
-| `name`, `channel`, `repository` | string | |
-| `version`, `commit`, `title`, `description` | string | of the latest build |
+| `name`, `repository` | string | |
+| `title`, `description` | string | |
 | `versions_file` | string | the `dbdcx-extension-versions.parquet` of the extension |
-| `logo_light_theme`, `logo_dark_theme`, `logo_monochrome` | string | the images of the logo of the latest build in R2; null without one |
-| `versions` | int32 | the number of builds in the channel |
-| `published` | timestamp (ms, UTC) | when the latest build was published |
+| `logo_light_theme`, `logo_dark_theme`, `logo_monochrome` | string | the images of the logo in R2; null without one |
+| `published` | timestamp (ms, UTC) | when a build of any channel was last published |
 
 `dbdcx-extension-versions.parquet` has a row of every build of an extension, by channel, the newest first: releases
 by version, builds of `main` by when they were published.
