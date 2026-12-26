@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.1"
+  commit: "0366c2e0f18ed556d7085e05379f5962c15ffde3"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-abgeordnetenwatch/releases/download/v0.0.1/abgeordnetenwatch-wasm32-wasip1.wasm"
+      sha256: "f210aa58819ba447ac03901777d7640744f48ce7ffddecbacc2214aebbae7727"
+
+- channel: "main"
+  version: "0.0.1"
+  commit: "0366c2e0f18ed556d7085e05379f5962c15ffde3"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-abgeordnetenwatch/actions/artifacts/17911528495/zip"
+      sha256: "f210aa58819ba447ac03901777d7640744f48ce7ffddecbacc2214aebbae7727"

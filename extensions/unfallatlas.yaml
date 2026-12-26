@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.1"
+  commit: "04f92dbd9a5c41d5ca782387045295e33177254a"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-unfallatlas/releases/download/v0.0.1/unfallatlas-wasm32-wasip1.wasm"
+      sha256: "08614167f263b840962392dc0db5a12bfa53c3011d10cb606c7b4d8d61869ceb"
+
+- channel: "main"
+  version: "0.0.1"
+  commit: "04f92dbd9a5c41d5ca782387045295e33177254a"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-unfallatlas/actions/artifacts/17911882203/zip"
+      sha256: "08614167f263b840962392dc0db5a12bfa53c3011d10cb606c7b4d8d61869ceb"

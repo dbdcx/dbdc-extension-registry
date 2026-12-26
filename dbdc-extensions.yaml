@@ -1,17 +1,32 @@
 # The extensions of the registry: the name, which is that of the manifest of the extension, and the repository that
 # builds it. extensions/<name>.yaml lists its builds; `registry.py add` adds one.
 
+- name: "abgeordnetenwatch"
+  repository: "dbdcx/dbdcx-abgeordnetenwatch"
+
 - name: "arcgis"
   repository: "dbdcx/dbdcx-arcgis"
 
+- name: "autobahn"
+  repository: "dbdcx/dbdcx-autobahn"
+
+- name: "bfs"
+  repository: "dbdcx/dbdcx-bfs"
+
 - name: "bts"
   repository: "dbdcx/dbdcx-bts"
+
+- name: "bundesbank"
+  repository: "dbdcx/dbdcx-bundesbank"
 
 - name: "climatetrace"
   repository: "dbdcx/dbdcx-climatetrace"
 
 - name: "climatewatch"
   repository: "dbdcx/dbdcx-climatewatch"
+
+- name: "dwd"
+  repository: "dbdcx/dbdcx-dwd"
 
 - name: "eia"
   repository: "dbdcx/dbdcx-eia"
@@ -40,6 +55,9 @@
 - name: "lua"
   repository: "dbdcx/dbdcx-lua"
 
+- name: "mobidata-bw"
+  repository: "dbdcx/dbdcx-mobidata-bw"
+
 - name: "neon"
   repository: "dbdcx/dbdcx-neon"
 
@@ -64,6 +82,12 @@
 - name: "rapidfuzz"
   repository: "dbdcx/dbdcx-rapidfuzz"
 
+- name: "rki"
+  repository: "dbdcx/dbdcx-rki"
+
+- name: "smard"
+  repository: "dbdcx/dbdcx-smard"
+
 - name: "snowflake"
   repository: "dbdcx/dbdcx-snowflake"
 
@@ -75,6 +99,9 @@
 
 - name: "trino"
   repository: "dbdcx/dbdcx-trino"
+
+- name: "unfallatlas"
+  repository: "dbdcx/dbdcx-unfallatlas"
 
 - name: "us-census"
   repository: "dbdcx/dbdcx-us-census"

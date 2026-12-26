@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.2"
+  commit: "c6d3795cb25c0baa242fd6f29e67bf60253e3c2a"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-smard/releases/download/v0.0.2/smard-wasm32-wasip1.wasm"
+      sha256: "e56535e8d287eac5fababf7099e07a83858edbd0706dac2afee0b7f278099d37"
+
+- channel: "main"
+  version: "0.0.2"
+  commit: "c6d3795cb25c0baa242fd6f29e67bf60253e3c2a"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-smard/actions/artifacts/17912666202/zip"
+      sha256: "e56535e8d287eac5fababf7099e07a83858edbd0706dac2afee0b7f278099d37"
