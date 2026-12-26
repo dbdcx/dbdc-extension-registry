@@ -1,0 +1,15 @@
+- channel: "release"
+  version: "0.0.1"
+  commit: "5754459c3041f1b9d12f968a0cb3874f70ac69e8"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-bundesbank/releases/download/v0.0.1/bundesbank-wasm32-wasip1.wasm"
+      sha256: "dc5008437d5929032bb632eff3805c5de907eb134eeb08a84beeae37758475bf"
+
+- channel: "main"
+  version: "0.0.1"
+  commit: "5754459c3041f1b9d12f968a0cb3874f70ac69e8"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-bundesbank/actions/artifacts/17911724093/zip"
+      sha256: "dc5008437d5929032bb632eff3805c5de907eb134eeb08a84beeae37758475bf"

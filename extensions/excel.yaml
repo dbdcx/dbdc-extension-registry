@@ -53,3 +53,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-excel/actions/artifacts/17873849038/zip"
       sha256: "10c132d9a941da6daab63546e5c4b6d9b4a1271b4f77976fbc361f8269105199"
+
+- channel: "release"
+  version: "0.0.6"
+  commit: "07fbfd5d23914df3c4536e583e240447fe8ade96"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-excel/releases/download/v0.0.6/excel-wasm32-wasip1.wasm"
+      sha256: "1a967883aecae443372257643fdf36ab5fa918ad2931d1801e48fc9e8c027935"
+
+- channel: "main"
+  version: "0.0.6"
+  commit: "07fbfd5d23914df3c4536e583e240447fe8ade96"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-excel/actions/artifacts/17912610161/zip"
+      sha256: "1a967883aecae443372257643fdf36ab5fa918ad2931d1801e48fc9e8c027935"

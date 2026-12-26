@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-nve/actions/artifacts/17875763187/zip"
       sha256: "710a5e005b0efd248a2e6f8a216a86027cee1b0406c48fa1deaece95803fcb43"
+
+- channel: "release"
+  version: "0.0.3"
+  commit: "98eb0b142cd51da281ce57a5b7ab7e966aa5a2ea"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-nve/releases/download/v0.0.3/nve-wasm32-wasip1.wasm"
+      sha256: "d967a164764b7f4ddf6b0e78711a931efe6bb43ff2c422e705650d09cd5f62d3"
+
+- channel: "main"
+  version: "0.0.3"
+  commit: "98eb0b142cd51da281ce57a5b7ab7e966aa5a2ea"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-nve/actions/artifacts/17912755911/zip"
+      sha256: "d967a164764b7f4ddf6b0e78711a931efe6bb43ff2c422e705650d09cd5f62d3"

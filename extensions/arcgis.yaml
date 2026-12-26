@@ -13,3 +13,19 @@
     wasm32-wasip1:
       url: "https://api.github.com/repos/dbdcx/dbdcx-arcgis/actions/artifacts/17875552894/zip"
       sha256: "9ad9900dfc02d639a84c737ce22c2b3acb808624f460a3178d493935758bcbd3"
+
+- channel: "release"
+  version: "0.0.3"
+  commit: "aaa763eb6c00e3a15cab62062387e5f83cec32c7"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://github.com/dbdcx/dbdcx-arcgis/releases/download/v0.0.3/arcgis-wasm32-wasip1.wasm"
+      sha256: "48801da956177a98e01292ef099318deefc7e5974a9ea6d379c34542e9226624"
+
+- channel: "main"
+  version: "0.0.3"
+  commit: "aaa763eb6c00e3a15cab62062387e5f83cec32c7"
+  artifacts:
+    wasm32-wasip1:
+      url: "https://api.github.com/repos/dbdcx/dbdcx-arcgis/actions/artifacts/17912161288/zip"
+      sha256: "48801da956177a98e01292ef099318deefc7e5974a9ea6d379c34542e9226624"
